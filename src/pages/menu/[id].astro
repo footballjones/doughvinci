@@ -1,0 +1,125 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import { priceLines } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const menu = await getCollection('menu');
+  return menu.map((item) => ({ params: { id: item.id }, props: { item, menu } }));
+}
+
+interface Props {
+  item: CollectionEntry<'menu'>;
+  menu: CollectionEntry<'menu'>[];
+}
+
+const { item, menu } = Astro.props;
+const { name, summary, category, color, image } = item.data;
+const lines = priceLines(item.data);
+const { Content } = await render(item);
+
+const more = menu
+  .filter((m) => m.id !== item.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<BaseLayout title={`${name} | Dough Vinci’s Treats`} description={summary}>
+  <main class="container">
+    <a href="/#menu" class="back">&larr; Back to menu</a>
+
+    <article class="item">
+      <div class={`item__image item__image--${color}`}>
+        {image ? <img src={image} alt={name} /> : <span aria-hidden="true">{name.charAt(0)}</span>}
+      </div>
+
+      <div class="item__info">
+        <span class="pill pill--sage">{category}</span>
+        <h1>{name}</h1>
+        <p class="item__summary">{summary}</p>
+        <div class="item__prices">
+          {lines.map((l) => (
+            <div class="item__option">
+              <p class:list={['item__price', { 'item__price--soon': l.soon }]}>{l.text}</p>
+              {l.size && <p class="item__size">{l.size}</p>}
+            </div>
+          ))}
+        </div>
+        {item.body?.trim() && (
+          <div class="item__details">
+            <Content />
+          </div>
+        )}
+      </div>
+    </article>
+
+    <section class="more">
+      <h2>You might also like</h2>
+      <div class="more__grid">
+        {more.map((m) => <MenuCard item={m} />)}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main { padding-top: 2rem; }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--cocoa-soft);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .back:hover { color: var(--sage-dark); }
+
+  .item {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    align-items: start;
+  }
+  .item__image {
+    aspect-ratio: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 6rem;
+  }
+  .item__image img { width: 100%; height: 100%; object-fit: cover; }
+  .item__image--sage { background: var(--sage-light); color: var(--sage-dark); }
+  .item__image--pink { background: var(--pink-light); color: var(--pink-dark); }
+  .item__image--tan { background: var(--tan); color: var(--tan-dark); }
+
+  .item__info h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-top: 1rem; }
+  .item__summary { font-size: 1.2rem; color: var(--color-text-soft); margin: 0 0 1.25rem; }
+  .item__price {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    background: var(--pink);
+    color: var(--pink-dark);
+    padding: 0.15em 0.7em;
+    border-radius: 999px;
+    margin: 0;
+  }
+  .item__prices { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .item__option { text-align: center; }
+  .item__size { margin: 0.35rem 0 0; font-weight: 600; color: var(--color-text-soft); }
+  .item__details {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.25rem;
+  }
+
+  .more { margin-top: 5rem; }
+  .more h2 { text-align: center; font-size: 2rem; margin-bottom: 2rem; }
+  .more__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .item__price--soon { font-size: 1.25rem; padding: 0.4em 1em; }
+</style>

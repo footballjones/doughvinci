@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'Doughvinci Bakery',
-  description = 'Fresh-baked bread and pastries from Doughvinci.',
+  title = "Dough Vinci’s Treats",
+  description = "Dough Vinci’s Treats: the Mona Lisa’s favorite place. Fresh-baked desserts made with love.",
 } = Astro.props;
 ---
 
@@ -18,12 +18,82 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap"
+    />
     <title>{title}</title>
   </head>
   <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="/" class="logo"><img src="/logo-mark.svg" alt="" width="34" height="46" />Dough Vinci’s <span>Treats</span></a>
+        <nav>
+          <a href="/#story">Our story</a>
+          <a href="/#menu">Menu</a>
+        </nav>
+      </div>
+    </header>
+
     <slot />
+
+    <footer class="site-footer">
+      <div class="container">
+        <img src="/logo.svg" alt="Dough Vinci’s Treats" class="footer-logo" width="160" height="145" />
+        <p class="tagline">The Mona Lisa’s favorite place</p>
+        <p>&copy; {new Date().getFullYear()} Dough Vinci’s Treats. Baked with love.</p>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--tan-light) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--tan) 60%, transparent);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo span { color: var(--sage-dark); font-style: italic; }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cocoa);
+    text-decoration: none;
+    margin: 0;
+  }
+  nav { display: flex; gap: 1.5rem; }
+  nav a {
+    color: var(--cocoa);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover { color: var(--sage-dark); }
+
+  .site-footer {
+    margin-top: 5rem;
+    padding: 2.5rem 0;
+    background: var(--sage-light);
+    text-align: center;
+    color: var(--cocoa-soft);
+  }
+  .site-footer p { margin: 0.25rem 0; }
+  .footer-logo { margin: 0 auto 0.75rem; }
+  .tagline { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--sage-dark); }
+</style>

@@ -1,9 +1,30 @@
 :root {
-  --color-bg: #fbf7f1;
-  --color-text: #3b2a1e;
-  --color-accent: #c2703d;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  /* Palette */
+  --sage: #b8c9a9;
+  --sage-light: #dce6d2;
+  --sage-dark: #5e7353;
+  --pink: #f2c6ce;
+  --pink-light: #fae3e7;
+  --pink-dark: #7a3644;
+  --tan: #e1ccaf;
+  --tan-light: #f6edde;
+  --tan-dark: #5a4630;
+  --cream: #fffdf9;
+  --cocoa: #4a3b32;
+  --cocoa-soft: #7a6658;
+
+  /* Roles */
+  --color-bg: var(--tan-light);
+  --color-surface: var(--cream);
+  --color-text: var(--cocoa);
+  --color-text-soft: var(--cocoa-soft);
+  --color-border: var(--tan);
+
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --radius: 16px;
+  --max-width: 1100px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -13,9 +34,49 @@ html, body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
 
-a { color: var(--color-accent); }
+a { color: var(--sage-dark); }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2em 0.85em;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pill--pink { background: var(--pink); color: var(--pink-dark); }
+.pill--sage { background: var(--sage); color: #3e5134; }
+.pill--tan { background: var(--tan); color: var(--tan-dark); }
+
+.button {
+  display: inline-block;
+  padding: 0.75em 1.6em;
+  border-radius: 999px;
+  background: var(--cocoa);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.button:hover { background: #2f251f; transform: translateY(-1px); }
+.button--soft { background: var(--cream); color: var(--cocoa); border: 1px solid var(--tan); }
+.button--soft:hover { background: var(--pink-light); }

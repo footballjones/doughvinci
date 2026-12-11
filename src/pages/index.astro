@@ -1,21 +1,102 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MenuCard from '../components/MenuCard.astro';
+
+const menu = (await getCollection('menu')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout>
-  <main>
-    <h1>Doughvinci</h1>
-    <p>Fresh from the oven. Coming soon.</p>
-  </main>
+  <section id="story" class="story">
+    <div class="blob blob--sage" aria-hidden="true"></div>
+    <div class="blob blob--pink" aria-hidden="true"></div>
+    <div class="container story__inner">
+      <img src="/logo.svg" alt="Dough Vinci’s Treats" class="story__logo" width="300" height="273" />
+      <h1>The Mona Lisa’s favorite place</h1>
+      <h2 class="story__title">Our story</h2>
+      <!-- Replace these paragraphs with your story -->
+      <p class="story__lead">
+        This is where your story goes: how Dough Vinci’s Treats started, who's behind the oven,
+        and why you decided to share your baking with the world.
+      </p>
+      <p>
+        Keep it personal and short, two or three paragraphs. Talk about the first thing
+        you ever baked, the people who taught you, or the moment you knew this was
+        what you wanted to do.
+      </p>
+      <a href="#menu" class="button">See the menu</a>
+    </div>
+  </section>
+
+  <section id="menu" class="menu container">
+    <div class="menu__header">
+      <p class="eyebrow">Fresh from the oven</p>
+      <h2>This month’s menu</h2>
+    </div>
+    <div class="menu__grid">
+      {menu.map((item) => <MenuCard item={item} />)}
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  main {
-    min-height: 100vh;
-    display: grid;
-    place-content: center;
-    text-align: center;
-    padding: 2rem;
+  .story {
+    position: relative;
+    overflow: hidden;
+    background: var(--tan);
+    padding: 3.5rem 0 5rem;
   }
-  h1 { font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; }
+  .story__inner {
+    position: relative;
+    max-width: 760px;
+    text-align: center;
+  }
+  .story h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: var(--cocoa);
+  }
+  .story p { color: var(--tan-dark); margin: 0 auto 1rem; max-width: 620px; }
+  .story__logo { margin: 0 auto 1.5rem; width: min(300px, 70vw); height: auto; }
+  .story__title {
+    font-size: 1.5rem;
+    color: var(--sage-dark);
+    margin: 2rem 0 1rem;
+  }
+  .story__lead { font-size: 1.2rem; }
+  .story .button { margin-top: 1rem; }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.7;
+  }
+  .blob--sage {
+    width: 340px; height: 340px;
+    background: var(--sage);
+    top: -120px; left: -100px;
+  }
+  .blob--pink {
+    width: 280px; height: 280px;
+    background: var(--pink);
+    bottom: -110px; right: -70px;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .menu { padding-top: 5rem; scroll-margin-top: 64px; }
+  .menu__header { text-align: center; margin-bottom: 2.5rem; }
+  .menu__header h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .menu__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
 </style>

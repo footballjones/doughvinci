@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { priceLines } from '../lib/format';
+
+interface Props {
+  item: CollectionEntry<'menu'>;
+}
+
+const { item } = Astro.props;
+const { name, summary, color, image } = item.data;
+const lines = priceLines(item.data);
+const pillColor = color === 'pink' ? 'sage' : 'pink';
+---
+
+<a href={`/menu/${item.id}/`} class="card">
+  <div class={`card__image card__image--${color}`}>
+    {image ? <img src={image} alt={name} loading="lazy" /> : <span aria-hidden="true">{name.charAt(0)}</span>}
+  </div>
+  <div class="card__body">
+    <h3>{name}</h3>
+    <p>{summary}</p>
+    <div class="card__prices">
+      {lines.map((l) => (
+        <span class={`pill pill--${pillColor}`}>
+          {l.text}{l.size && <span class="card__size"> {l.size.toLowerCase()}</span>}
+        </span>
+      ))}
+    </div>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px -12px rgba(74, 59, 50, 0.3);
+  }
+  .card__image {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    overflow: hidden;
+  }
+  .card__image img { width: 100%; height: 100%; object-fit: cover; }
+  .card__image--sage { background: var(--sage-light); color: var(--sage-dark); }
+  .card__image--pink { background: var(--pink-light); color: var(--pink-dark); }
+  .card__image--tan { background: var(--tan); color: var(--tan-dark); }
+  .card__body { padding: 1.1rem 1.25rem 1.4rem; }
+  .card__body h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+  .card__body p { margin: 0 0 0.9rem; color: var(--color-text-soft); font-size: 0.95rem; }
+  .card__prices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .card__size { font-weight: 400; }
+</style>

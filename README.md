@@ -1,6 +1,6 @@
-# Doughvinci
+# Dough Vinci’s Treats
 
-Website for Doughvinci bakery, built with [Astro](https://astro.build) and hosted on [Netlify](https://www.netlify.com).
+Website for Dough Vinci’s Treats, a home bakery for baked desserts, built with [Astro](https://astro.build) and hosted on [Netlify](https://www.netlify.com).
 
 ## Develop
 
